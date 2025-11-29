@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSearch Nexus 🔍 - AI Research Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-search-plus logo-icon"></i>
+                <h1>DeepSearch Nexus</h1>
+            </div>
+            <p class="tagline">Multi-source AI Research Assistant</p>
+            <p class="subtagline">Powered by real-time search & evidence-based answers</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="queryInput" 
+                        placeholder="Ask anything... (e.g., 'Explain quantum computing in simple terms')"
+                        autocomplete="off"
+                    >
+                    <button id="searchBtn">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </button>
+                </div>
+                
+                <div class="search-options">
+                    <div class="option-group">
+                        <label for="topK">Sources:</label>
+                        <input type="number" id="topK" value="5" min="1" max="10">
+                    </div>
+                    <div class="option-group">
+                        <label for="useCache">
+                            <input type="checkbox" id="useCache" checked>
+                            Use Cache
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner-container">
+                    <div class="spinner"></div>
+                    <div class="spinner-inner"></div>
+                </div>
+                <p>Gathering knowledge from multiple sources...</p>
+                <div class="progress-steps">
+                    <div class="step">Searching</div>
+                    <div class="step">Processing</div>
+                    <div class="step">Analyzing</div>
+                    <div class="step">Generating</div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="results hidden">
+                <!-- Answer Column -->
+                <div class="answer-section">
+                    <div class="answer-header">
+                        <h3>
+                            <i class="fas fa-robot"></i>
+                            AI Answer
+                        </h3>
+                    </div>
+                    <div id="answerContent" class="answer-content"></div>
+                    
+                    <div class="answer-meta">
+                        <div id="processingTime" class="meta-item"></div>
+                        <div id="sourcesCount" class="meta-item"></div>
+                    </div>
+                </div>
+
+                <!-- Citations Column -->
+                <div class="citations-section">
+                    <div class="citations-header">
+                        <h3>
+                            <i class="fas fa-file-alt"></i>
+                            Sources & Evidence
+                        </h3>
+                        <span id="citationsCount" class="badge">0</span>
+                    </div>
+                    <div id="citationsList" class="citations-list"></div>
+                </div>
+            </div>
+
+            <!-- Error Section -->
+            <div id="error" class="error hidden">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div id="errorMessage"></div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 DeepSearch Nexus - Advanced AI Research Platform</p>
+            <div class="powered-by">
+                <span class="tech-badge">DeepSeek LLM</span>
+                <span class="tech-badge">DuckDuckGo Search</span>
+                <span class="tech-badge">Wikipedia</span>
+                <span class="tech-badge">FAISS Vector Search</span>
+                <span class="tech-badge">Real-time Processing</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

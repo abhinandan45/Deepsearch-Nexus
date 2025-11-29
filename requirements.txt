@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+langchain
+openai
+sentence-transformers
+faiss-cpu
+aiohttp
+beautifulsoup4
+wikipedia
+sentence-splitter
+numpy
+pydantic
+redis
+python-dotenv
+requests
